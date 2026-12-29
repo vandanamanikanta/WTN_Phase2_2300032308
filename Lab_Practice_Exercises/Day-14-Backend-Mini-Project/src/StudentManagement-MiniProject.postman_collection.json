@@ -1,0 +1,15 @@
+{
+  "info": {
+    "name": "Wipro Day 14 - Student Management Microservices Mini Project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "gateway", "value": "http://localhost:8090" }],
+  "item": [
+    { "name": "List Students (via Gateway)", "request": { "method": "GET", "url": "{{gateway}}/api/students" } },
+    { "name": "Create Student (via Gateway)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{gateway}}/api/students", "body": { "mode": "raw", "raw": "{\"studentName\":\"Aarav\",\"department\":\"CSE\",\"email\":\"aarav@mini.edu\",\"marks\":88}" } } },
+    { "name": "List Courses (via Gateway)", "request": { "method": "GET", "url": "{{gateway}}/api/courses" } },
+    { "name": "List Marks (via Gateway)", "request": { "method": "GET", "url": "{{gateway}}/api/marks" } },
+    { "name": "Circuit Breaker Course Call", "request": { "method": "GET", "url": "http://localhost:8097/api/students/courses" } },
+    { "name": "Publish Kafka Student Event", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "http://localhost:8098/api/events/register", "body": { "mode": "raw", "raw": "{\"studentId\":1,\"studentName\":\"Aarav\",\"department\":\"CSE\",\"email\":\"aarav@mini.edu\"}" } } }
+  ]
+}

@@ -1,0 +1,7 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+.header { background: #1e3a8a; color: #fff; padding: 1rem 2rem; }
+.footer { text-align: center; padding: 1rem; background: #e2e8f0; margin-top: 2rem; font-size: 0.9rem; }
+.container { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }

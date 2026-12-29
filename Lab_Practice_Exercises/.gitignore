@@ -1,0 +1,14 @@
+# Ignore build artifacts, dependencies, logs, and local env files across all labs
+**/target/
+**/node_modules/
+**/dist/
+**/out-tsc/
+**/.angular/
+**/*.log
+**/*.class
+**/*.jar
+**/*.war
+**/.env
+**/.env.local
+**/*.mv.db
+**/requests.log
