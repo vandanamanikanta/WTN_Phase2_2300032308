@@ -1,0 +1,221 @@
+{
+  "info": {
+    "name": "ExamSphere - Online Examination and Assessment System",
+    "description": "Complete Postman collection for testing all microservices through the Spring Cloud API Gateway (http://localhost:8080).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" },
+    { "key": "examId", "value": "1" },
+    { "key": "attemptId", "value": "1" },
+    { "key": "resultId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth & Users",
+      "item": [
+        {
+          "name": "Register Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Demo Student\",\n  \"email\": \"demo.student@examportal.com\",\n  \"password\": \"Student@123\",\n  \"department\": \"Computer Science\",\n  \"rollNumber\": \"CS2026-900\",\n  \"phone\": \"9876543210\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login (Admin / Faculty / Student)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.data && res.data.token) { pm.collectionVariables.set('token', res.data.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"faculty@examportal.com\",\n  \"password\": \"Faculty@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        },
+        {
+          "name": "Admin — Platform Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/admin/stats"
+          }
+        },
+        {
+          "name": "Admin — List Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/users?role=ALL"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Question Bank",
+      "item": [
+        {
+          "name": "List Questions",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/questions"
+          }
+        },
+        {
+          "name": "Create MCQ Question",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/questions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"questionText\": \"Which protocol secures HTTP traffic using TLS?\",\n  \"subject\": \"Computer Networks\",\n  \"topic\": \"Security\",\n  \"difficulty\": \"EASY\",\n  \"questionType\": \"MCQ\",\n  \"marks\": 2,\n  \"correctOptionKey\": \"B\",\n  \"explanation\": \"HTTPS encrypts HTTP traffic over TLS.\",\n  \"options\": [\n    { \"optionKey\": \"A\", \"optionText\": \"FTP\" },\n    { \"optionKey\": \"B\", \"optionText\": \"HTTPS\" },\n    { \"optionKey\": \"C\", \"optionText\": \"SMTP\" },\n    { \"optionKey\": \"D\", \"optionText\": \"ICMP\" }\n  ]\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Examinations",
+      "item": [
+        {
+          "name": "List Examinations",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/exams"
+          }
+        },
+        {
+          "name": "Create Draft Exam",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/exams",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Unit Test 1 — Java & SQL\",\n  \"description\": \"Short formative test\",\n  \"subject\": \"Core Java\",\n  \"durationMinutes\": 20,\n  \"passingPercentage\": 40,\n  \"startTime\": \"2026-12-28T00:00:00\",\n  \"endTime\": \"2027-01-15T23:59:59\",\n  \"instructions\": \"Answer all questions within 20 minutes.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Publish Exam",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/exams/{{examId}}/publish"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Student Assessment",
+      "item": [
+        {
+          "name": "Start / Resume Exam",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/attempts/start/{{examId}}"
+          }
+        },
+        {
+          "name": "Save Answer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/attempts/{{attemptId}}/answers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"questionId\": 1,\n  \"selectedOptionKey\": \"B\",\n  \"markedForReview\": false,\n  \"currentQuestionIndex\": 0\n}"
+            }
+          }
+        },
+        {
+          "name": "Submit Exam (Auto-Evaluate)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/attempts/{{attemptId}}/submit",
+            "body": { "mode": "raw", "raw": "{ \"autoSubmitted\": false }" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Results & Notifications",
+      "item": [
+        {
+          "name": "Student — My Results",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/results/my"
+          }
+        },
+        {
+          "name": "Get Result Detail & Review",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/results/{{resultId}}"
+          }
+        },
+        {
+          "name": "Faculty — Exam Analytics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/results/exam/{{examId}}/analytics"
+          }
+        },
+        {
+          "name": "List My Notifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/notifications"
+          }
+        }
+      ]
+    }
+  ]
+}
